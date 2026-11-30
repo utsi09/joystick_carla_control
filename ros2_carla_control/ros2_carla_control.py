@@ -47,13 +47,11 @@ class CarlaControl(Node):
         self.control_publisher_.publish(msg)
     def joystick_timer_callback(self):
         for event in pygame.event.get():
-            #self.get_logger().info(f"Event detected: {event}")
             if event.type == pygame.JOYDEVICEADDED:
                 joy = pygame.joystick.Joystick(event.device_index)
                 self.joysticks[joy.get_instance_id()] = joy
                 self.get_logger().info(f"Joystick {joy.get_name()} 연결됨")
             if event.type == pygame.JOYBUTTONDOWN:
-                #self.get_logger().info(f"Button {event.button} 눌림")
                 if event.button == 3:
                     self.accel_button = True
                     self.accel_start_time = time.time()
